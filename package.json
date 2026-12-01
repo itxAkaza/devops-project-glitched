@@ -1,11 +1,12 @@
 {
   "name": "@itxakaza/devops-pipeline",
-  "version": "1.1.3",
+  "version": "1.2.0",
   "main": "tools/build.js",
   "directories": {
     "test": "test"
   },
   "scripts": {
+    "start": "node tools/server.js",
     "test": "node --test",
     "build": "node tools/build.js",
     "lint": "eslint ."
