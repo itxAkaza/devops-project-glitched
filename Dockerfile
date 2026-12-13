@@ -15,5 +15,6 @@ RUN mkdir -p out && for f in src/*.md; do \
 
 ENV PORT=3000
 EXPOSE 3000
+# Run as the unprivileged node user, not root.
 USER node
 CMD ["node", "tools/server.js"]
