@@ -102,7 +102,10 @@ if (require.main === module) {
   let counter = null;
   if (config.dbUrl) {
     const { Pool } = require('pg');
-    counter = visitCounter(new Pool({ connectionString: config.dbUrl }));
+    const pool = new Pool({ connectionString: config.dbUrl });
+    // A database restart drops idle connections; log it, don't crash.
+    pool.on('error', (err) => log({ msg: 'database connection error', error: err.message }));
+    counter = visitCounter(pool);
   }
   // Fail fast: no database at start-up means exit 1, not a half-working app.
   Promise.resolve(counter && counter.init()).then(() => {
