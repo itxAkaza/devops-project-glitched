@@ -1,6 +1,6 @@
 {
   "name": "@itxakaza/devops-pipeline",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "main": "tools/build.js",
   "directories": {
     "test": "test"
@@ -16,7 +16,8 @@
   "license": "ISC",
   "description": "Renders the course Markdown sources into HTML pages.",
   "dependencies": {
-    "markdown-it": "^15.0.3"
+    "markdown-it": "^15.0.3",
+    "pg": "^8.23.1"
   },
   "bin": {
     "devops-build": "tools/build.js"
